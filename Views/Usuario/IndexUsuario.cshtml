@@ -1,0 +1,175 @@
+﻿@model List<ClinicaDental.Models.Usuario>
+
+@{
+    Layout = "_LayoutDashboard";
+}
+
+<div class="bg-white p-6 rounded-2xl shadow-md">
+
+    <!-- Header -->
+    <div class="flex justify-between items-center mb-6">
+        <div>
+            <h2 class="text-2xl font-semibold text-gray-800">
+                👥 Gestión de Usuarios
+            </h2>
+            <p class="text-sm text-gray-500">
+                Administra los usuarios del sistema
+            </p>
+        </div>
+
+        <a href="/Usuario/CrearUsuario"
+               class="flex items-center gap-2 bg-blue-600 text-white px-5 py-2.5 rounded-lg shadow hover:bg-blue-700 transition">
+            <i class="bi bi-plus-lg"></i>
+            Nuevo Usuario
+        </a>
+    </div>
+
+    <!-- Tabla -->
+    <div class="overflow-x-auto border border-gray-200 rounded-xl">
+
+        <table class="min-w-full text-sm">
+
+            <!-- Cabecera -->
+            <thead class="bg-blue-50 text-blue-700 uppercase text-xs tracking-wider">
+                <tr>
+                    <th class="p-4 text-left">ID</th>
+                    <th class="p-4 text-left">Usuario</th>
+                    <th class="p-4 text-left">Rol</th>
+                    <th class="p-4 text-left">Estado</th>
+                    <th class="p-4 text-center">Acciones</th>
+                </tr>
+            </thead>
+
+            <!-- Body -->
+            <tbody class="divide-y">
+
+                @if (Model != null && Model.Any())
+                {
+                    foreach (var item in Model)
+                    {
+                        <tr class="hover:bg-gray-50 transition">
+
+                            <td class="p-4 text-gray-500">@item.Id</td>
+
+                            <td class="p-4 font-medium text-gray-800">
+                                @item.Username
+                            </td>
+
+                            <td class="p-4">
+                                <span class="bg-blue-100 text-blue-700 px-3 py-1 rounded-full text-xs font-medium">
+                                    @item.Rol
+                                </span>
+                            </td>
+
+                            <td class="p-4">
+                                @if (item.Activo)
+                                {
+                                    <span class="bg-green-100 text-green-700 px-3 py-1 rounded-full text-xs font-medium">
+                                        🟢 Activo
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="bg-red-100 text-red-700 px-3 py-1 rounded-full text-xs font-medium">
+                                        🔴 Inactivo
+                                    </span>
+                                }
+                            </td>
+
+                            <td class="px-3 py-1 text-sm rounded-lg transition text-center min-w-[110px]">
+                                <div class="flex justify-center items-center gap-3">
+
+                                    <!-- EDITAR -->
+                                    <a href="/Usuario/Editar/@item.Id"
+                                           class="px-3 py-1 text-sm bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition">
+                                        ✏️ Editar
+                                    </a>
+
+                                    <!-- ESTADO -->
+                                    <div class="flex items-center gap-3">
+
+                                        <!-- SWITCH -->
+                                        <label class="relative inline-flex items-center cursor-pointer">
+                                            <input type="checkbox"
+                                                   class="sr-only peer"
+                                            @(item.Activo ? "checked" : "")
+                                                   onchange="confirmarCambio(@item.Id, this.checked)">
+
+                                            <div class="w-11 h-6 bg-gray-200 rounded-full peer
+                                                peer-checked:bg-green-500
+                                                transition relative">
+
+                                                <div class="absolute top-[2px] left-[2px]
+                                                    w-5 h-5 bg-white rounded-full shadow
+                                                    transition-all
+                                                    peer-checked:translate-x-5">
+                                                </div>
+
+                                            </div>
+                                        </label>
+
+                                        <!-- TEXTO -->
+                                        <span class="text-xs font-medium
+                                            @(item.Activo ? "text-green-600" : "text-red-600")">
+                                            @(item.Activo ? "Activo" : "Inactivo")
+                                        </span>
+
+                                    </div>
+
+                                </div>
+                            </td>
+
+                        </tr>
+                    }
+                }
+                else
+                {
+                    <tr>
+                        <td colspan="5" class="text-center p-10 text-gray-500">
+                            <div class="flex flex-col items-center gap-2">
+                                <i class="bi bi-people text-3xl"></i>
+                                <span>No hay usuarios registrados</span>
+                            </div>
+                        </td>
+                    </tr>
+                }
+
+            </tbody>
+
+        </table>
+    </div>
+
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script>
+        function confirmarCambio(id, activo) {
+
+        let accion = activo ? "activar" : "desactivar";
+
+        Swal.fire({
+        title: "¿Estás seguro?",
+        text: "Vas a " + accion + " este usuario",
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#2563eb",
+        cancelButtonColor: "#d33",
+        confirmButtonText: "Sí, " + accion,
+        cancelButtonText: "Cancelar"
+        }).then((result) => {
+
+        if (result.isConfirmed) {
+
+        window.location.href =
+        "/Usuario/CambiarEstado?id=" + id + "&activo=" + activo;
+
+        } else {
+        // REVERSA VISUAL SI CANCELA
+        location.reload();
+        }
+        });
+        }
+    </script>
+}

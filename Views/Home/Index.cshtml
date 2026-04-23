@@ -1,0 +1,211 @@
+﻿@{
+    ViewData["Title"] = "Home Page";
+}
+
+<nav class="bg-white shadow-md">
+    <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+
+        <!-- LOGO -->
+        <a asp-controller="Home" asp-action="Index" class="text-2xl font-bold text-blue-500">
+            ProyDental
+        </a>
+
+        <!-- MENU -->
+        <div class="hidden md:flex space-x-6">
+            <a asp-controller="Home" asp-action="Index" class="text-gray-600 hover:text-blue-500 transition">
+                Inicio
+            </a>
+            <a asp-controller="Home" asp-action="Nosotros" class="text-gray-600 hover:text-blue-500 transition">
+                Nosotros
+            </a>
+            <a asp-controller="Home" asp-action="Servicios" class="text-gray-600 hover:text-blue-500 transition">
+                Especialidades
+            </a>
+            <a asp-controller="Home" asp-action="Contacto" class="text-gray-600 hover:text-blue-500 transition">
+                Contacto
+            </a>
+        </div>
+
+        <!-- BOTÓN -->
+        <a asp-controller="Home" asp-action="Contacto"
+               class="hidden md:block bg-blue-500 text-white px-4 py-2 rounded-lg shadow hover:bg-blue-600 transition">
+            Cita
+        </a>
+
+    </div>
+</nav>
+
+<div class="bg-gray-50 min-h-screen">
+
+    <!-- HERO / BANNER -->
+    <section class="bg-gradient-to-r from-blue-500 to-blue-400 text-white py-20">
+        <div class="container mx-auto px-6 text-center">
+            <h1 class="text-5xl font-bold mb-4">
+                Clínica Dental Sonrisa Perfecta
+            </h1>
+            <p class="text-lg mb-6">
+                Cuidamos tu salud bucal con tecnología moderna y especialistas calificados
+            </p>
+            <a href="#" class="bg-white text-blue-500 px-6 py-3 rounded-full font-semibold shadow hover:bg-gray-100 transition">
+                Agendar Cita
+            </a>
+        </div>
+    </section>
+
+    <!-- NOSOTROS -->
+    <section class="py-16">
+        <div class="container mx-auto px-6 grid md:grid-cols-2 gap-10 items-center">
+            
+            <div>
+                <h2 class="text-3xl font-bold text-gray-800 mb-4">Sobre Nosotros</h2>
+                <p class="text-gray-600 leading-relaxed">
+                    Somos una clínica dental comprometida con brindar atención de calidad,
+                    utilizando equipos modernos y un enfoque humano. Nuestro equipo está
+                    especializado en diversas áreas de la odontología.
+                </p>
+            </div>
+
+            <div class="bg-white p-6 rounded-2xl shadow">
+                <p class="text-gray-600">
+                    ✔ Atención personalizada<br>
+                    ✔ Equipos de última generación<br>
+                    ✔ Profesionales certificados<br>
+                    ✔ Ambiente seguro y cómodo
+                </p>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ESPECIALIDADES -->
+    <section class="bg-gray-100 py-16">
+        <div class="container mx-auto px-6 text-center">
+            
+            <h2 class="text-3xl font-bold text-gray-800 mb-10">
+                Nuestras Especialidades
+            </h2>
+
+            <div class="grid md:grid-cols-3 gap-8">
+
+                <!-- CARD 1 -->
+                <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold text-blue-500 mb-3">
+                        Ortodoncia
+                    </h3>
+                    <p class="text-gray-600">
+                        Corrección de la posición de los dientes y mandíbula.
+                    </p>
+                </div>
+
+                <!-- CARD 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold text-blue-500 mb-3">
+                        Endodoncia
+                    </h3>
+                    <p class="text-gray-600">
+                        Tratamientos de conducto con tecnología avanzada.
+                    </p>
+                </div>
+
+                <!-- CARD 3 -->
+                <div class="bg-white p-6 rounded-2xl shadow hover:shadow-lg transition">
+                    <h3 class="text-xl font-semibold text-blue-500 mb-3">
+                        Estética Dental
+                    </h3>
+                    <p class="text-gray-600">
+                        Blanqueamiento y diseño de sonrisa profesional.
+                    </p>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACTO / CTA -->
+    <section class="py-16">
+        <div class="container mx-auto px-6 text-center">
+            
+            <h2 class="text-3xl font-bold text-gray-800 mb-4">
+                Agenda tu cita hoy
+            </h2>
+
+            <p class="text-gray-600 mb-6">
+                Nuestro equipo está listo para atenderte
+            </p>
+
+            <a href="#" class="bg-blue-500 text-white px-8 py-3 rounded-full shadow hover:bg-blue-600 transition">
+                Contactar
+            </a>
+
+        </div>
+    </section>
+
+</div>
+
+<footer class="bg-gray-900 text-gray-300 mt-16">
+    
+    <div class="container mx-auto px-6 py-12 grid md:grid-cols-4 gap-8">
+
+        <!-- LOGO / DESCRIPCIÓN -->
+        <div>
+            <h2 class="text-2xl font-bold text-white mb-4">ProyDental</h2>
+            <p class="text-sm text-gray-400">
+                Clínica dental comprometida con tu salud bucal, brindando atención moderna y personalizada.
+            </p>
+        </div>
+
+        <!-- ENLACES -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Enlaces</h3>
+            <ul class="space-y-2 text-sm">
+                <li><a asp-controller="Home" asp-action="Index" class="hover:text-white transition">Inicio</a></li>
+                <li><a asp-controller="Home" asp-action="Nosotros" class="hover:text-white transition">Nosotros</a></li>
+                <li><a asp-controller="Home" asp-action="Servicios" class="hover:text-white transition">Servicios</a></li>
+                <li><a asp-controller="Home" asp-action="Contacto" class="hover:text-white transition">Contacto</a></li>
+            </ul>
+        </div>
+
+        <!-- CONTACTO -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Contacto</h3>
+            <ul class="space-y-2 text-sm text-gray-400">
+                <li class="flex items-center gap-2">
+                    <i class="bi bi-geo-alt"></i> Lima, Perú
+                </li>
+                <li class="flex items-center gap-2">
+                    <i class="bi bi-telephone"></i> +51 999 999 999
+                </li>
+                <li class="flex items-center gap-2">
+                    <i class="bi bi-envelope"></i> contacto@proydental.com
+                </li>
+            </ul>
+        </div>
+
+        <!-- REDES -->
+        <div>
+            <h3 class="text-lg font-semibold text-white mb-4">Síguenos</h3>
+            <div class="flex space-x-4 text-xl">
+
+                <a href="#" class="hover:text-white transition">
+                    <i class="bi bi-facebook"></i>
+                </a>
+
+                <a href="#" class="hover:text-white transition">
+                    <i class="bi bi-instagram"></i>
+                </a>
+
+                <a href="#" class="hover:text-white transition">
+                    <i class="bi bi-whatsapp"></i>
+                </a>
+
+            </div>
+        </div>
+
+    </div>
+
+    <!-- LINEA FINAL -->
+    <div class="border-t border-gray-700 text-center py-4 text-sm text-gray-500">
+        © 2026 ProyDental - Todos los derechos reservados
+    </div>
+
+</footer>

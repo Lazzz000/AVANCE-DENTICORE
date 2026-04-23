@@ -1,0 +1,46 @@
+﻿@{
+    Layout = "~/Views/Shared/_LayoutDashboard.cshtml";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+<h2 class="text-xl font-bold">Bienvenido al panel</h2>
+<p class="mt-2 text-gray-600">Aquí irá tu sistema</p>
+
+<a href="#" onclick = "confirmLogout()" class="text-blue-500 underline mt-4 block">
+    Cerrar sesión
+</a>
+
+<script>
+    function confirmLogout(){
+            Swal.fire({
+        title: '¿Estás seguro?',
+        text: "Se cerrará tu sesión",
+        icon: 'warning',
+        showCancelButton: true,
+        confirmButtonColor: '#2563eb',
+        cancelButtonColor: '#d33',
+        confirmButtonText: 'Sí, cerrar sesión',
+        cancelButtonText: 'Cancelar'
+          }).then((result) => {
+        if (result.isConfirmed) {
+            window.location.href = '/Auth/Logout';
+        }
+    });
+    }
+</script>
+
+@if (TempData["Success"] != null)
+{
+    <script>
+        Swal.fire({
+            icon: 'success',
+            title: '@TempData["Success"]',
+            showConfirmButton: false,
+            timer: 2000
+        });
+    </script>
+}
+
+
+

@@ -1,0 +1,197 @@
+﻿@model ClinicaDental.ViewModelos.UsuarioCreateViewModel
+
+@{
+    Layout = "_LayoutDashboard";
+}
+
+
+
+<div class="max-w-xl mx-auto bg-white p-8 rounded-2xl shadow-lg border border-gray-100">
+
+    <!-- Header -->
+    <div class="mb-6">
+        <h2 class="text-2xl font-semibold text-gray-800 flex items-center gap-2">
+            @(Model.Id == 0 ? "👤 Crear Usuario" : "✏️ Editar Usuario")
+        </h2>
+        <p class="text-sm text-gray-500">
+            @(Model.Id == 0
+                ? "Completa los datos para registrar un nuevo usuario"
+                : "Modifica la información del usuario")
+        </p>
+    </div>
+
+    <form asp-action="@(Model.Id == 0 ? "Crear" : "Editar")" method="post" class="space-y-6">
+
+        <input type="hidden" asp-for="Id" />
+
+        <!-- Usuario -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                Usuario
+            </label>
+
+            <div class="relative">
+                <input asp-for="Username"
+                       class="w-full p-3 pl-10 border border-gray-300 rounded-lg
+                focus:ring-2 focus:ring-blue-500 outline-none transition" />
+
+                <i class="bi bi-person absolute left-3 top-1/2 -translate-y-1/2 text-gray-400"></i>
+            </div>
+
+            <span asp-validation-for="Username" class="text-red-500 text-sm"></span>
+        </div>
+
+        <!-- Password -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                @(Model.Id == 0 ? "Contraseña" : "Nueva Contraseña (opcional)")
+            </label>
+
+            <div class="relative">
+                <input asp-for="Password" type="password" id="password"
+                       class="w-full p-3 pr-10 border border-gray-300 rounded-lg
+                focus:ring-2 focus:ring-blue-500 outline-none transition"
+                       placeholder="@(Model.Id == 0 ? "Ingrese contraseña" : "Dejar vacío para no cambiar")" />
+
+                <button type="button"
+                        onclick="togglePassword('password', this)"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+
+            <span asp-validation-for="Password" class="text-red-500 text-sm"></span>
+        </div>
+
+        <!-- Confirm Password -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                Confirmar Contraseña
+            </label>
+
+            <div class="relative">
+                <input asp-for="ConfirmPassword" type="password" id="confirmPassword"
+                       class="w-full p-3 pr-10 border border-gray-300 rounded-lg
+                focus:ring-2 focus:ring-blue-500 outline-none transition" />
+
+                <button type="button"
+                        onclick="togglePassword('confirmPassword', this)"
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-gray-600">
+                    <i class="bi bi-eye"></i>
+                </button>
+            </div>
+
+            <span asp-validation-for="ConfirmPassword" class="text-red-500 text-sm"></span>
+        </div>
+
+        <!-- Rol -->
+        <div>
+            <label class="block text-sm font-semibold text-gray-700 mb-1">
+                Rol
+            </label>
+
+            <select asp-for="IdRol"
+                    class="w-full p-3 border border-gray-300 rounded-lg
+                focus:ring-2 focus:ring-blue-500 outline-none transition">
+                <option value="">Seleccionar rol</option>
+                @foreach (var rol in Model.ListaRoles)
+                {
+                    <option value="@rol.IdRol">@rol.Nombre</option>
+                }
+            </select>
+
+            <span asp-validation-for="IdRol" class="text-red-500 text-sm"></span>
+        </div>
+
+        <!-- Botones -->
+        <div class="flex justify-between items-center pt-4 border-t">
+
+            <a href="/Usuario/IndexUsuario"
+                   class="text-gray-500 hover:text-gray-700 transition">
+                ← Cancelar
+            </a>
+
+            <button type="submit"
+                    class="flex items-center gap-2 bg-blue-600 text-white px-6 py-2.5
+                rounded-lg shadow hover:bg-blue-700 transition hover:scale-105">
+
+                <i class="bi @(Model.Id == 0 ? "bi-check-lg" : "bi-pencil-square")"></i>
+
+                @(Model.Id == 0 ? "Crear Usuario" : "Actualizar Usuario")
+            </button>
+
+        </div>
+
+    </form>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        // 🔐 TOGGLE PASSWORD
+        function togglePassword(inputId, btn) {
+            const input = document.getElementById(inputId);
+            const icon = btn.querySelector("i");
+
+            if (input.type === "password") {
+                input.type = "text";
+                icon.classList.remove("bi-eye");
+                icon.classList.add("bi-eye-slash");
+            } else {
+                input.type = "password";
+                icon.classList.remove("bi-eye-slash");
+                icon.classList.add("bi-eye");
+            }
+        }
+
+        // 🎯 VALIDACIÓN EN TIEMPO REAL
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const inputs = document.querySelectorAll("input, select");
+
+            inputs.forEach(input => {
+
+                input.addEventListener("input", function () {
+                    validarCampo(input);
+                });
+
+                input.addEventListener("blur", function () {
+                    validarCampo(input);
+                });
+
+            });
+
+            function validarCampo(input) {
+
+                // limpiar estilos previos
+                input.classList.remove("border-red-500", "border-green-500");
+
+                // si está vacío → no marcar
+                if (input.value.trim() === "") return;
+
+                // validación HTML5
+                if (input.checkValidity()) {
+                    input.classList.add("border-green-500");
+                } else {
+                    input.classList.add("border-red-500");
+                }
+
+                // 🎯 VALIDACIÓN ESPECIAL PASSWORD MATCH
+                const pass = document.getElementById("password");
+                const confirm = document.getElementById("confirmPassword");
+
+                if (pass && confirm && confirm.value !== "") {
+
+                    confirm.classList.remove("border-red-500", "border-green-500");
+
+                    if (pass.value === confirm.value) {
+                        confirm.classList.add("border-green-500");
+                    } else {
+                        confirm.classList.add("border-red-500");
+                    }
+                }
+            }
+        });
+    </script>
+}

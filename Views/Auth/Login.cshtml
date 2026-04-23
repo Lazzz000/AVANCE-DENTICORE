@@ -1,0 +1,144 @@
+﻿@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Clínica Dental</title>
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/css/output.css" asp-append-version="true" />
+</head>
+
+<body class="bg-gray-100">
+
+    <div class="flex h-screen">
+
+        <!-- LADO IZQUIERDO (IMAGEN + BRANDING) -->
+        <div class="hidden md:flex w-1/2 relative">
+
+            <!-- Imagen -->
+            <img src="https://www.aguilardentalsalut.com/wp-content/uploads/2015/06/grupo-doctores-1024x683.jpg"
+                 class="absolute inset-0 w-full h-full object-cover" />
+
+            <!-- Overlay -->
+            <div class="absolute inset-0 bg-gradient-to-br from-blue-900/80 to-blue-500/60"></div>
+
+            <!-- Texto -->
+            <div class="relative z-10 flex flex-col justify-center items-center text-white text-center px-10">
+                <h1 class="text-4xl font-bold mb-4">
+                    Tu sonrisa, nuestra prioridad
+                </h1>
+                <p class="text-lg opacity-90">
+                    Tecnología moderna y atención profesional para tu bienestar
+                </p>
+            </div>
+        </div>
+
+
+        <!-- ⚪ LADO DERECHO (FORMULARIO) -->
+        <div class="flex w-full md:w-1/2 items-center justify-center">
+
+            <div class= "w-full max-w-md bg-white/80 backdrop-blur-lg p-10 rounded-2xl shadow-2xl fade-in relative">
+
+                <!-- ICONO DECORATIVO -->
+                <div class="absolute -top-6 -right-6 text-6xl opacity-10">
+                    🦷
+                </div>
+
+                <!-- HEADER -->
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-gray-800">
+                        DentalCare
+                    </h2>
+                    <p class="text-gray-500 text-sm mt-2">
+                        Bienvenido de nuevo 👋
+                    </p>
+                </div>
+
+
+                <!-- FORM -->
+                <form method="post" asp-controller="Auth" asp-action="Login" onsubmit="return validarLogin()" class="space-y-5">
+
+                    <!-- Usuario -->
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-gray-400">👤</span>
+                        <input type="text" name="username"
+                               class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:scale-[1.02] transition"
+                               placeholder="Usuario" />
+                    </div>
+
+                    <!-- Password -->
+                    <div class="relative">
+                        <span class="absolute left-3 top-3 text-gray-400">🔒</span>
+                        <input type="password" name="password"
+                               class="w-full pl-10 pr-4 py-3 border rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:scale-[1.02] transition"
+                               placeholder="Contraseña" />
+                    </div>
+
+                    <!-- Botón -->
+                    <button type="submit"
+                            class="w-full bg-gradient-to-r from-blue-600 to-blue-400 text-white py-3 rounded-lg font-semibold hover:scale-105 transition duration-300 shadow-md">
+                        Iniciar sesión
+                    </button>
+
+                </form>
+
+                <!-- Footer pequeño -->
+                <p class="text-center text-gray-400 text-xs mt-6">
+                    © 2026 Clínica Dental
+                </p>
+
+            </div>
+        </div>
+
+    </div>
+
+    @if (TempData["Success"] != null)
+    {
+        <script>
+                Swal.fire({
+                    icon: 'success',
+                    title: '@TempData["Success"]',
+                    showConfirmButton: false,
+                    timer: 2000
+                });
+        </script>
+    }
+
+    
+    @if (TempData["Error"] != null)
+    {
+        <script>
+                Swal.fire({
+                icon: 'error',
+                title: '@TempData["Error"]',
+                showConfirmButton: false,
+                timer: 2500
+                });
+        </script>
+    }
+
+    <script>
+        function validarLogin() {
+        let user = document.querySelector('[name="username"]').value;
+        let pass = document.querySelector('[name="password"]').value;
+
+        if (!user || !pass) {
+        Swal.fire({
+        icon: 'warning',
+        title: 'Campos obligatorios',
+        text: 'Debes completar todos los campos'
+        });
+        return false; //evita submit
+        }
+
+        return true; // permite submit
+        }
+    </script>
+
+</body>
+</html>
